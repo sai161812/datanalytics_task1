@@ -2,7 +2,7 @@
 
 This project analyzes mobile app data to compare average ratings and total review counts across the top 10 app categories by number of installs.
 
-The visualization is conditionally generated and available only between **3:00 PM and 5:00 PM IST**, as per project requirements.
+The script generates the visualization between **3:00 PM and 5:00 PM IST**.
 
 ## Features
 - Data cleaning and normalization
@@ -19,9 +19,15 @@ The visualization is conditionally generated and available only between **3:00 P
 - pytz
 
 ## How to Run
-```bash
-pip install -r requirements.txt
-python app.py
+
+Run these commands from the repository root so `main.py` can find `playstoredata.csv`.
+
+```sh
+python -m pip install -r requirements.txt
+python main.py
+```
+
+Open the generated `app_category_analysis.html` in your browser. If the script reports restricted access, rerun it during the IST window to generate a fresh chart. An HTML file from an earlier run remains on disk until you replace or remove it.
 
 ## Check numeric aggregation
 
