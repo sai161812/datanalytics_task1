@@ -1,6 +1,7 @@
 import pandas as pd
 import plotly.graph_objects as go
 from datetime import datetime, time
+from math import isfinite
 import pytz
 
 data = pd.read_csv("playstoredata.csv")
@@ -15,13 +16,18 @@ data["Installs"] = data["Installs"].apply(clean_installs)
 data["Reviews"] = pd.to_numeric(data["Reviews"], errors="coerce")
 
 def parse_size(size):
-    if isinstance(size, str):
-        size = size.strip()
-        if size.endswith("M"):
-            return float(size[:-1])
-        if size.endswith("k"):
-            return float(size[:-1]) / 1024
-    return None
+    if not isinstance(size, str):
+        return None
+    size = size.strip()
+    if not size.endswith(("M", "k")):
+        return None
+    try:
+        value = float(size[:-1])
+    except ValueError:
+        return None
+    if not isfinite(value) or value < 0:
+        return None
+    return value if size.endswith("M") else value / 1024
 
 data["Size_MB"] = data["Size"].apply(parse_size)
 
