@@ -58,6 +58,7 @@ summary = (
         Average_Rating=("Rating", "mean"),
         Review_Count=("Reviews", "sum")
     )
+    .reindex(top_categories)
     .reset_index()
 )
 
