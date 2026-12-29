@@ -9,6 +9,7 @@ The script generates the visualization between **3:00 PM and 5:00 PM IST**.
 - Filtering based on rating, app size, and update month
 - Category-level aggregation
 - Grouped bars ordered by total installs, highest first
+- Blue rating bars use the left axis (0–5). Orange review bars use the right axis. Hover over a bar to see its value.
 - Time-based access restriction (IST)
 - HTML output using Plotly
 

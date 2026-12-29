@@ -63,25 +63,45 @@ summary = (
 )
 
 chart = go.Figure()
+rating_color = "#2166ac"
+review_color = "#ad4b07"
 
 chart.add_bar(
     x=summary["Category"],
     y=summary["Average_Rating"],
+    yaxis="y",
+    offsetgroup="ratings",
+    marker_color=rating_color,
+    hovertemplate="%{x}<br>Average rating: %{y:.2f} / 5<extra></extra>",
     name="Average Rating"
 )
 
 chart.add_bar(
     x=summary["Category"],
     y=summary["Review_Count"],
+    yaxis="y2",
+    offsetgroup="reviews",
+    marker_color=review_color,
+    hovertemplate="%{x}<br>Total reviews: %{y:,.0f}<extra></extra>",
     name="Total Reviews"
 )
 
 chart.update_layout(
     title="Top 10 App Categories: Rating vs Review Volume",
     xaxis_title="Category",
-    yaxis_title="Value",
+    yaxis=dict(title="Average rating (out of 5)", range=[0, 5], color=rating_color),
+    yaxis2=dict(
+        title="Total reviews",
+        overlaying="y",
+        side="right",
+        rangemode="tozero",
+        showgrid=False,
+        color=review_color
+    ),
+    legend=dict(orientation="h", y=1.02, yanchor="bottom"),
     barmode="group",
-    xaxis_tickangle=-45
+    xaxis_tickangle=-45,
+    xaxis_automargin=True
 )
 
 ist_zone = pytz.timezone("Asia/Kolkata")

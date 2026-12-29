@@ -45,3 +45,25 @@ class ReviewAggregationTests(unittest.TestCase):
         self.assertEqual(list(reviews.x), expected)
         self.assertEqual(list(ratings.y[:2]), [4.5, 4.2])
         self.assertEqual(list(reviews.y[:2]), [30, 500])
+
+    def test_large_review_counts_do_not_flatten_ratings(self):
+        data = pd.DataFrame({
+            "Category": ["TOOLS", "BOOKS"],
+            "Installs": ["10,000,000+", "1,000,000+"],
+            "Size": "20M",
+            "Rating": [4.5, 4.0],
+            "Last Updated": "January 1, 2020",
+            "Reviews": [3_000_000, 500],
+        })
+        with patch("pandas.read_csv", return_value=data), patch("plotly.graph_objects.Figure.write_html"):
+            chart = runpy.run_path(str(SCRIPT))["chart"]
+
+        ratings, reviews = chart.data
+        self.assertEqual(list(ratings.y), [4.5, 4.0])
+        self.assertEqual(list(reviews.y), [3_000_000, 500])
+        self.assertEqual(reviews.yaxis, "y2")
+        self.assertEqual(ratings.yaxis, "y")
+        self.assertEqual(chart.layout.yaxis.range, (0, 5))
+        self.assertEqual(chart.layout.yaxis2.overlaying, "y")
+        self.assertEqual(chart.layout.yaxis2.side, "right")
+        self.assertNotEqual(ratings.offsetgroup, reviews.offsetgroup)
